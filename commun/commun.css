@@ -1,0 +1,46 @@
+/* Ce que les trois versions partagent : le boîtier CD, le post-it et le bas de page. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-size:16px;line-height:1.5;padding-bottom:44px;overflow-x:clip}
+h1,h2,p{margin:0}
+h1{font-weight:500;line-height:1.08;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.cadre{max-width:1240px;margin:auto;padding-inline:28px}
+
+/* Le boîtier CD, aux vraies proportions : 142 x 125 mm, livret de 12 cm, bande de charnière à gauche. */
+.cd{position:relative;display:block;aspect-ratio:142/125;padding:1.05% 2.4% 1.05% 11.7%;border-radius:2px;
+  background:linear-gradient(90deg,#3a3c40 0,#17181a 1.2%,#222427 9.6%,#0c0d0e 10.6%,#d9dcde 11.2%,#eef0f1 100%)}
+.cd .couv{display:block;height:100%;aspect-ratio:1;overflow:hidden;background:#ccc;container-type:inline-size}
+.cd img{width:100%;height:100%;object-fit:cover;display:block}
+/* Les stries de la charnière */
+.cd::before{content:"";position:absolute;left:2.4%;top:9%;bottom:9%;width:5.6%;background:repeating-linear-gradient(#0000 0 2px,#ffffff2b 2px 3px)}
+/* Le plastique : reflet en biais, arêtes claires, les quatre ergots qui tiennent le livret */
+.cd::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #ffffff8c,inset 0 0 0 2px #0000001f,inset 0 -2px 2px #0003;
+  background:
+   radial-gradient(circle at 50% 0,#ffffff80 0 60%,#0000 64%) 32% 1%/6% 3.4% no-repeat,
+   radial-gradient(circle at 50% 0,#ffffff80 0 60%,#0000 64%) 82% 1%/6% 3.4% no-repeat,
+   radial-gradient(circle at 50% 100%,#ffffff80 0 60%,#0000 64%) 32% 99%/6% 3.4% no-repeat,
+   radial-gradient(circle at 50% 100%,#ffffff80 0 60%,#0000 64%) 82% 99%/6% 3.4% no-repeat,
+   linear-gradient(112deg,#ffffff3d 0 17%,#ffffff12 31%,#0000 31.3% 70%,#ffffff14 70.3% 79%,#0000 79.3%)}
+/* Pochette composée quand l'image manque */
+.compo{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:8cqw;font-size:11cqw;line-height:1.05;overflow-wrap:anywhere;background:#fff}
+
+/* Le post-it : la citation exacte d'un média, signée par lui */
+.postit{display:block;padding:12px 13px 10px;color:#1c1c1c;line-height:1.12;background:var(--p,#ffe94a);
+  box-shadow:0 1px 1px #0002,0 9px 11px -7px #0007;border-bottom-right-radius:26px 7px}
+.postit .sig{display:flex;gap:6px;align-items:center;margin-top:8px;font:500 13px/1.2 var(--texte)}
+.postit q{quotes:"«\a0" "\a0»"}
+.postit img{width:17px;height:12.75px;flex:none;box-shadow:0 0 0 1px #0002}
+
+/* Le bas de page suit le défilement */
+.pied{position:fixed;inset:auto 0 0;z-index:50;font-size:13.5px;line-height:1.2}
+.pied>div{display:flex;gap:26px;align-items:center;min-height:36px}
+.pied>div>:last-child{margin-left:auto}
+.pied a{padding:10px 0}
+.court{display:none}
+@media(max-width:640px){.cadre{padding-inline:16px}.long{display:none}.court{display:inline}.pied{font-size:12.5px}.pied>div{gap:0 18px;flex-wrap:wrap;padding-block:7px}.pied>div>:last-child{margin:0;order:-1;flex-basis:100%}.pied a{padding:5px 0}body{padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.styles{scrollbar-width:none}
+.pied>div>*{white-space:nowrap}
