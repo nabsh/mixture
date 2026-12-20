@@ -30,7 +30,7 @@ compterPage();
 
 // Les gestes : un genre, un média, une année, un départ vers un média ou un service d'écoute, un album mis de côté.
 document.addEventListener('click', x => {
-  const b = x.target.closest('button, a[target=_blank]'); if (!b) return;
+  const b = x.target.closest('button, a[target=_blank], a[data-service]'); if (!b) return;
   const { g, m, an } = b.dataset;
   if (g) compter(`genre/${g}`, TEXTES.fr.f[g], true);
   else if (m && +m >= 0) compter(`media/${S[+m].n}`, `Top affiché : ${S[+m].n}`, true);

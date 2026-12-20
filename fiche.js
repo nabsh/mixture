@@ -12,9 +12,18 @@ const services = (texte, artiste) => {
   return [['Deezer', `https://www.deezer.com/search/${q}${artiste ? '/artist' : ''}`], ['Qobuz', `https://www.qobuz.com/${M.qobuz}/search/${artiste ? 'artists' : 'albums'}/${q}`],
     ['Bandcamp', `https://bandcamp.com/search?item_type=${artiste ? 'b' : 'a'}&q=${q}`], ['SoundCloud', `https://soundcloud.com/search/${artiste ? 'people' : 'albums'}?q=${q}`], ['Spotify', `https://open.spotify.com/search/${q}/${artiste ? 'artists' : 'albums'}`]];
 };
+// Sur un téléphone, un lien sans nouvel onglet laisse l'app du service s'ouvrir, si elle est installée.
+const telephone = matchMedia('(hover: none) and (pointer: coarse)').matches;
+// Les liens directs vers l'album (étape 19), quand on les a ; sinon on garde la recherche.
+// L'app Qobuz ne s'ouvre qu'avec open.qobuz.com ; sans l'app, cette adresse montre la page de l'album.
+function liensDirects(a) {
+  const { q, s, b } = a.e || {};
+  return { Deezer: a.l, Bandcamp: b && `https://${b}`, Spotify: s && `https://open.spotify.com/album/${s}`,
+    Qobuz: q && `https://open.qobuz.com/album/${q}` };
+}
 // Le logo de chaque service est rangé dans design/commun/logos/.
 const LOGOS = { Deezer: 'deezer.png', Qobuz: 'qobuz.svg', Bandcamp: 'bandcamp.svg', SoundCloud: 'soundcloud.svg' };
-const versService = ([nom, adresse]) => `<a href="${adresse}" data-service="${nom}" ${dehors}>${LOGOS[nom] ? `<img src="/mixture/commun/logos/${LOGOS[nom]}" alt="">` : ''}${nom}</a>`;
+const versService = ([nom, adresse]) => `<a href="${adresse}" data-service="${nom}" ${telephone ? 'rel="noopener"' : dehors}>${LOGOS[nom] ? `<img src="/mixture/commun/logos/${LOGOS[nom]}" alt="">` : ''}${nom}</a>`;
 function siVousAimez(a) {
   if (!a.v || !a.v.length) return '';
   const noms = a.v.map(([n]) => {
@@ -25,8 +34,7 @@ function siVousAimez(a) {
   return `<div class="aimez">${style ? M.memeStyle : M.aimez} ${debut ? debut + T.et : ''}${noms[noms.length - 1]}<div class="ou" hidden></div>${style ? '' : `<small>${M.rapproche} ${qui.map(e).join(', ')}</small>`}</div>`;
 }
 function ficheAlbum(a) {
-  const ou = services(a.a + ' ' + a.t), spotify = ou.pop();
-  if (a.l) ou[0][1] = a.l; // le lien direct vers l'album, quand on l'a
+  const direct = liensDirects(a), ou = services(a.a + ' ' + a.t).map(([nom, recherche]) => [nom, direct[nom] || recherche]), spotify = ou.pop();
   const duGenre = a.f ? rayon(a.f).indexOf(a) + 1 : 0;
   // On parcourt les albums dans l'ordre affiché dans le bac.
   const l = classement().map(x => x.a), i = l.indexOf(a), avant = l[i - 1], apres = l[i + 1];
