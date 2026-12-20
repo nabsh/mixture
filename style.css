@@ -78,7 +78,8 @@ h1{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10p
 .languette+.postit{position:absolute;z-index:6;left:8%;right:-6px;top:-8px;font-size:16px;visibility:hidden;pointer-events:none}
 .languette+.postit:hover,.languette:hover+.postit,.languette:focus-visible+.postit,.languette[aria-expanded=true]+.postit{visibility:visible;top:8px;pointer-events:auto}
 .rebord{position:relative;z-index:3;background:var(--accent);color:#fff;padding-block:13px 15px}
-.etq{display:flex;gap:10px;line-height:1.3}.etq a{flex:1;min-width:0}
+/* L'étiquette s'aligne sur la pochette : elle commence après la tranche noire (11,7 % du boîtier) et finit avant le bord transparent (2,4 %) */
+.etq{display:flex;gap:10px;line-height:1.3;padding:0 2.4% 0 11.7%}.etq a{flex:1;min-width:0}
 /* Le rang : une pastille de la couleur de l'année, cernée de blanc pour rester nette sur toutes les pochettes */
 .rang{position:absolute;z-index:3;left:-8px;top:-12px;min-width:46px;height:46px;padding:0 11px;border-radius:23px;display:grid;place-items:center;background:var(--accent);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0006;font:400 23px/1 var(--titre);font-variant-numeric:lining-nums;pointer-events:none}
 .grand .rang{min-width:68px;height:68px;border-radius:34px;font-size:38px}
